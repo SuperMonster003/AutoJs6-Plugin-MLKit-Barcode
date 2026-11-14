@@ -152,7 +152,7 @@ Build Release:
 .\gradlew.bat :app:assembleRelease
 ```
 
-Les parametres de build viennent de `version.properties`; le SDK minimum actuel est 24 et le SDK cible est 36.
+Les parametres de build viennent de `version.properties`; le SDK minimum actuel est 24 et le SDK cible est 37.
 
 ******
 

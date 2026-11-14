@@ -34,7 +34,7 @@
   "h5_for_more_release_history": "لمزيد من سجل الاصدارات",
   "h3_build": "البناء",
   "text_release_build": "بناء Release",
-  "p_build_params": "تاتي معاملات البناء من `version.properties`; الحد الادنى الحالي ل SDK هو 24 و SDK الهدف هو 36",
+  "p_build_params": "تاتي معاملات البناء من `version.properties`; الحد الادنى الحالي ل SDK هو 24 و SDK الهدف هو 37",
   "h3_resource_layout": "بنية الموارد",
   "p_resource_layout": "يحتوي `strings.xml` على اوصاف المكون المترجمة; يحتوي `plugin_instruction.md` على تعليمات الاستخدام المعروضة بواسطة المضيف. يتم توليد README و CHANGELOG من مصادر JSON بواسطة `.python/generate_markdown.py`",
   "h3_links": "روابط",

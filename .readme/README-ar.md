@@ -152,7 +152,7 @@ EAN_13, EAN_8, ITF, UPC_A, UPC_E
 .\gradlew.bat :app:assembleRelease
 ```
 
-تاتي معاملات البناء من `version.properties`; الحد الادنى الحالي ل SDK هو 24 و SDK الهدف هو 36.
+تاتي معاملات البناء من `version.properties`; الحد الادنى الحالي ل SDK هو 24 و SDK الهدف هو 37.
 
 ******
 
