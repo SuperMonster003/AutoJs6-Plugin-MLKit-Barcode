@@ -1,19 +1,44 @@
-Utilisez ML Kit Barcode pour detecter les codes-barres depuis un descripteur de fichier image.
+ML Kit Barcode utilise Google ML Kit pour reconnaître les codes QR et les codes-barres à l'écran ou dans des images pour les scripts AutoJs6, entièrement hors ligne sur l'appareil. Les modules `barcode` et `qrcode` d'AutoJs6 s'appuient tous deux sur ce plugin pour la reconnaissance.
 
-Action du service:
+### Prise en main
 
-```text
-org.autojs.plugin.MLKIT_BARCODE
+1. Vérifiez que ce plugin est activé dans le centre des plugins d'AutoJs6.
+2. Appelez `qrcode()` dans un script pour reconnaître les codes QR de l'écran actuel, ou `barcode("chemin/vers/image")` pour reconnaître les codes-barres d'une image; voir les exemples ci-dessous.
+
+### Utilisation dans les scripts
+
+Reconnaître un code QR de l'écran actuel et renvoyer le texte du premier résultat, ou `null` s'il n'y en a aucun (la première exécution demande l'autorisation de capture d'écran):
+
+```js
+let text = qrcode();
+console.log(text);
 ```
 
-Methode AIDL principale:
+Reconnaître un code-barres (codes QR compris) dans un fichier image et renvoyer le texte du premier résultat:
 
-```kotlin
-List<BarcodeResult> detect(ParcelFileDescriptor imageFd, BarcodeOptions options)
+```js
+let text = barcode("./barcode.png");
+console.log(text);
 ```
 
-`BarcodeOptions` prend en charge `formats`, `maxResults` et `enableAllPotentialBarcodes`.
+Utilisez `detectAll` lorsque le format, la position et d'autres détails sont nécessaires; `format` limite la reconnaissance aux formats indiqués:
 
-Les noms de formats pris en charge incluent `QR_CODE`, `AZTEC`, `DATA_MATRIX`, `PDF417`, `CODE_128`, `CODE_39`, `CODE_93`, `CODABAR`, `EAN_13`, `EAN_8`, `ITF`, `UPC_A` et `UPC_E`.
+```js
+let results = barcode.detectAll("./codes.png", {
+    format: [ "QR_CODE", "EAN_13" ],
+});
+results.forEach((result) => {
+    console.log(result.getFormatName(), result.getRawValue(), result.getBoundingBox());
+});
+```
 
-Chaque resultat peut inclure `rawValue`, `displayValue`, `rawBytes`, `formatName`, `valueTypeName`, `boundingBox`, `cornerPoints` et le JSON de charge utile structuree dans `structuredJson`.
+- `qrcode` ne reconnaît que les codes QR; `barcode` reconnaît tous les formats pris en charge, comme QR Code, Data Matrix, PDF417 et EAN-13.
+- Passez `true` comme dernier argument pour renvoyer tous les résultats, par exemple `barcode("./codes.png", true)` renvoie un tableau de chaînes; un appel renvoie au plus 128 résultats.
+- Les résultats de `detect` et `detectAll` donnent aussi accès à un contenu structuré comme les URL, le Wi-Fi et les contacts, par exemple `getUrl()` et `getWifi()`.
+
+### Prérequis
+
+- Android 7.0 ou version ultérieure et AutoJs6 6.8.0 ou version ultérieure.
+- La reconnaissance de l'écran nécessite d'autoriser AutoJs6 à capturer l'écran.
+
+Pour d'autres usages, consultez les chapitres [Barcode](https://docs.autojs6.com/#/barcode) et [QR Code](https://docs.autojs6.com/#/qrcode) de la documentation AutoJs6.

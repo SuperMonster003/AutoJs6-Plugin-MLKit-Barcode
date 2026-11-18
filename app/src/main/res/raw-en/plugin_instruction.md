@@ -1,19 +1,44 @@
-Use ML Kit Barcode to detect barcodes from an image file descriptor.
+ML Kit Barcode uses Google ML Kit to recognize QR codes and barcodes on the screen or in images for AutoJs6 scripts, entirely offline on the device. The `barcode` and `qrcode` modules of AutoJs6 both rely on this plugin for recognition.
 
-Service action:
+### Getting started
 
-```text
-org.autojs.plugin.MLKIT_BARCODE
+1. Make sure this plugin is enabled in the AutoJs6 Plugin Center.
+2. Call `qrcode()` in a script to recognize QR codes on the current screen, or `barcode("path/to/image")` to recognize barcodes in an image; see the examples below.
+
+### Using it in scripts
+
+Recognize a QR code on the current screen and return the text of the first result, or `null` when there is none (the first run requests the screen capture permission):
+
+```js
+let text = qrcode();
+console.log(text);
 ```
 
-Core AIDL method:
+Recognize a barcode (including QR codes) in an image file and return the text of the first result:
 
-```kotlin
-List<BarcodeResult> detect(ParcelFileDescriptor imageFd, BarcodeOptions options)
+```js
+let text = barcode("./barcode.png");
+console.log(text);
 ```
 
-`BarcodeOptions` supports `formats`, `maxResults`, and `enableAllPotentialBarcodes`.
+Use `detectAll` when the format, position and other details are needed; `format` limits recognition to the given formats:
 
-Supported format names include `QR_CODE`, `AZTEC`, `DATA_MATRIX`, `PDF417`, `CODE_128`, `CODE_39`, `CODE_93`, `CODABAR`, `EAN_13`, `EAN_8`, `ITF`, `UPC_A`, and `UPC_E`.
+```js
+let results = barcode.detectAll("./codes.png", {
+    format: [ "QR_CODE", "EAN_13" ],
+});
+results.forEach((result) => {
+    console.log(result.getFormatName(), result.getRawValue(), result.getBoundingBox());
+});
+```
 
-Each result can include `rawValue`, `displayValue`, `rawBytes`, `formatName`, `valueTypeName`, `boundingBox`, `cornerPoints`, and structured payload JSON under `structuredJson`.
+- `qrcode` recognizes QR codes only; `barcode` recognizes all supported formats, such as QR Code, Data Matrix, PDF417 and EAN-13.
+- Pass `true` as the last argument to return all results, for example `barcode("./codes.png", true)` returns an array of strings; one call returns at most 128 results.
+- Results of `detect` and `detectAll` also provide structured content such as URLs, Wi-Fi and contacts, for example `getUrl()` and `getWifi()`.
+
+### Requirements
+
+- Android 7.0 or later and AutoJs6 6.8.0 or later.
+- Recognizing the screen requires allowing AutoJs6 to capture the screen.
+
+See the [Barcode](https://docs.autojs6.com/#/barcode) and [QR Code](https://docs.autojs6.com/#/qrcode) chapters of the AutoJs6 documentation for more usage.

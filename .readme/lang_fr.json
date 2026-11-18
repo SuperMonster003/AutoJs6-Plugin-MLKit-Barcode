@@ -39,5 +39,26 @@
   "p_resource_layout": "`strings.xml` contient les descriptions localisees du plugin; `plugin_instruction.md` contient les instructions d'utilisation affichees par l'hote. README et CHANGELOG sont generes depuis les sources JSON par `.python/generate_markdown.py`",
   "h3_links": "Liens",
   "text_link_mlkit_barcode_scanning": "Documentation Google ML Kit Barcode Scanning",
-  "text_link_repo": "Depot du projet"
+  "text_link_repo": "Depot du projet",
+  "instruction_p_what": "ML Kit Barcode utilise Google ML Kit pour reconnaître les codes QR et les codes-barres à l'écran ou dans des images pour les scripts AutoJs6, entièrement hors ligne sur l'appareil. Les modules `barcode` et `qrcode` d'AutoJs6 s'appuient tous deux sur ce plugin pour la reconnaissance.",
+  "instruction_h3_start": "Prise en main",
+  "instruction_start_steps": [
+    "Vérifiez que ce plugin est activé dans le centre des plugins d'AutoJs6.",
+    "Appelez `qrcode()` dans un script pour reconnaître les codes QR de l'écran actuel, ou `barcode(\"chemin/vers/image\")` pour reconnaître les codes-barres d'une image; voir les exemples ci-dessous."
+  ],
+  "instruction_h3_script": "Utilisation dans les scripts",
+  "instruction_p_script_screen": "Reconnaître un code QR de l'écran actuel et renvoyer le texte du premier résultat, ou `null` s'il n'y en a aucun (la première exécution demande l'autorisation de capture d'écran):",
+  "instruction_p_script_file": "Reconnaître un code-barres (codes QR compris) dans un fichier image et renvoyer le texte du premier résultat:",
+  "instruction_p_script_detect": "Utilisez `detectAll` lorsque le format, la position et d'autres détails sont nécessaires; `format` limite la reconnaissance aux formats indiqués:",
+  "instruction_script_notes": [
+    "`qrcode` ne reconnaît que les codes QR; `barcode` reconnaît tous les formats pris en charge, comme QR Code, Data Matrix, PDF417 et EAN-13.",
+    "Passez `true` comme dernier argument pour renvoyer tous les résultats, par exemple `barcode(\"./codes.png\", true)` renvoie un tableau de chaînes; un appel renvoie au plus 128 résultats.",
+    "Les résultats de `detect` et `detectAll` donnent aussi accès à un contenu structuré comme les URL, le Wi-Fi et les contacts, par exemple `getUrl()` et `getWifi()`."
+  ],
+  "instruction_h3_requirements": "Prérequis",
+  "instruction_requirements": [
+    "Android 7.0 ou version ultérieure et AutoJs6 6.8.0 ou version ultérieure.",
+    "La reconnaissance de l'écran nécessite d'autoriser AutoJs6 à capturer l'écran."
+  ],
+  "instruction_p_more": "Pour d'autres usages, consultez les chapitres [Barcode](https://docs.autojs6.com/#/barcode) et [QR Code](https://docs.autojs6.com/#/qrcode) de la documentation AutoJs6."
 }

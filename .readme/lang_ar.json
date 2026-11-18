@@ -39,5 +39,26 @@
   "p_resource_layout": "يحتوي `strings.xml` على اوصاف المكون المترجمة; يحتوي `plugin_instruction.md` على تعليمات الاستخدام المعروضة بواسطة المضيف. يتم توليد README و CHANGELOG من مصادر JSON بواسطة `.python/generate_markdown.py`",
   "h3_links": "روابط",
   "text_link_mlkit_barcode_scanning": "توثيق Google ML Kit Barcode Scanning",
-  "text_link_repo": "مستودع المشروع"
+  "text_link_repo": "مستودع المشروع",
+  "instruction_p_what": "يستخدم ML Kit Barcode مكتبة Google ML Kit للتعرف على رموز QR والرموز الشريطية في الشاشة أو في الصور لسكربتات AutoJs6, ويتم التعرف بالكامل دون اتصال على الجهاز. وتعتمد الوحدتان `barcode` و`qrcode` في AutoJs6 على هذه الإضافة في التعرف.",
+  "instruction_h3_start": "البدء",
+  "instruction_start_steps": [
+    "تأكد من تفعيل هذه الإضافة في مركز الإضافات في AutoJs6.",
+    "استدع `qrcode()` في السكربت للتعرف على رموز QR في الشاشة الحالية, أو `barcode(\"path/to/image\")` للتعرف على الرموز الشريطية في صورة, وانظر الأمثلة أدناه."
+  ],
+  "instruction_h3_script": "الاستخدام في السكربتات",
+  "instruction_p_script_screen": "التعرف على رمز QR في الشاشة الحالية وإرجاع نص النتيجة الأولى, أو `null` عند عدم وجود نتيجة (يطلب التشغيل الأول إذن التقاط الشاشة):",
+  "instruction_p_script_file": "التعرف على رمز شريطي (بما في ذلك رموز QR) في ملف صورة وإرجاع نص النتيجة الأولى:",
+  "instruction_p_script_detect": "استخدم `detectAll` عند الحاجة إلى التنسيق والموضع وغيرهما من المعلومات, ويقصر `format` التعرف على التنسيقات المحددة:",
+  "instruction_script_notes": [
+    "يتعرف `qrcode` على رموز QR فقط, بينما يتعرف `barcode` على جميع التنسيقات المدعومة, مثل QR Code وData Matrix وPDF417 وEAN-13.",
+    "مرر `true` في آخر الوسائط لإرجاع جميع النتائج, فمثلا يرجع `barcode(\"./codes.png\", true)` مصفوفة من النصوص, ويرجع الاستدعاء الواحد 128 نتيجة على الأكثر.",
+    "توفر نتائج `detect` و`detectAll` أيضا محتوى منظما مثل الروابط وشبكات Wi-Fi وجهات الاتصال, مثل `getUrl()` و`getWifi()`."
+  ],
+  "instruction_h3_requirements": "المتطلبات",
+  "instruction_requirements": [
+    "Android 7.0 أو أحدث, وAutoJs6 6.8.0 أو أحدث.",
+    "يتطلب التعرف على الشاشة السماح لـ AutoJs6 بالتقاط الشاشة."
+  ],
+  "instruction_p_more": "لمزيد من طرق الاستخدام, راجع فصلي [Barcode](https://docs.autojs6.com/#/barcode) و[QR Code](https://docs.autojs6.com/#/qrcode) في وثائق AutoJs6."
 }

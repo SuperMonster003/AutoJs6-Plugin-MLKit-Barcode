@@ -39,5 +39,26 @@
   "p_resource_layout": "`strings.xml` contains localized plugin descriptions; `plugin_instruction.md` contains usage instructions displayed by the host. README and CHANGELOG files are generated from JSON sources by `.python/generate_markdown.py`",
   "h3_links": "Links",
   "text_link_mlkit_barcode_scanning": "Google ML Kit Barcode Scanning documentation",
-  "text_link_repo": "Project repository"
+  "text_link_repo": "Project repository",
+  "instruction_p_what": "ML Kit Barcode uses Google ML Kit to recognize QR codes and barcodes on the screen or in images for AutoJs6 scripts, entirely offline on the device. The `barcode` and `qrcode` modules of AutoJs6 both rely on this plugin for recognition.",
+  "instruction_h3_start": "Getting started",
+  "instruction_start_steps": [
+    "Make sure this plugin is enabled in the AutoJs6 Plugin Center.",
+    "Call `qrcode()` in a script to recognize QR codes on the current screen, or `barcode(\"path/to/image\")` to recognize barcodes in an image; see the examples below."
+  ],
+  "instruction_h3_script": "Using it in scripts",
+  "instruction_p_script_screen": "Recognize a QR code on the current screen and return the text of the first result, or `null` when there is none (the first run requests the screen capture permission):",
+  "instruction_p_script_file": "Recognize a barcode (including QR codes) in an image file and return the text of the first result:",
+  "instruction_p_script_detect": "Use `detectAll` when the format, position and other details are needed; `format` limits recognition to the given formats:",
+  "instruction_script_notes": [
+    "`qrcode` recognizes QR codes only; `barcode` recognizes all supported formats, such as QR Code, Data Matrix, PDF417 and EAN-13.",
+    "Pass `true` as the last argument to return all results, for example `barcode(\"./codes.png\", true)` returns an array of strings; one call returns at most 128 results.",
+    "Results of `detect` and `detectAll` also provide structured content such as URLs, Wi-Fi and contacts, for example `getUrl()` and `getWifi()`."
+  ],
+  "instruction_h3_requirements": "Requirements",
+  "instruction_requirements": [
+    "Android 7.0 or later and AutoJs6 6.8.0 or later.",
+    "Recognizing the screen requires allowing AutoJs6 to capture the screen."
+  ],
+  "instruction_p_more": "See the [Barcode](https://docs.autojs6.com/#/barcode) and [QR Code](https://docs.autojs6.com/#/qrcode) chapters of the AutoJs6 documentation for more usage."
 }

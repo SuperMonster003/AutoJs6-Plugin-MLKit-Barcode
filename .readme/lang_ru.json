@@ -39,5 +39,26 @@
   "p_resource_layout": "`strings.xml` содержит локализованные описания плагина; `plugin_instruction.md` содержит инструкции, отображаемые хостом. README и CHANGELOG создаются из JSON источников скриптом `.python/generate_markdown.py`",
   "h3_links": "Ссылки",
   "text_link_mlkit_barcode_scanning": "Документация Google ML Kit Barcode Scanning",
-  "text_link_repo": "Репозиторий проекта"
+  "text_link_repo": "Репозиторий проекта",
+  "instruction_p_what": "ML Kit Barcode с помощью Google ML Kit распознает QR-коды и штрихкоды на экране или на изображениях для скриптов AutoJs6, полностью офлайн на устройстве. Модули `barcode` и `qrcode` в AutoJs6 используют этот плагин для распознавания.",
+  "instruction_h3_start": "Начало работы",
+  "instruction_start_steps": [
+    "Убедитесь, что этот плагин включен в центре плагинов AutoJs6.",
+    "Вызовите в скрипте `qrcode()`, чтобы распознать QR-коды на текущем экране, или `barcode(\"путь/к/изображению\")`, чтобы распознать штрихкоды на изображении; примеры приведены ниже."
+  ],
+  "instruction_h3_script": "Использование в скриптах",
+  "instruction_p_script_screen": "Распознать QR-код на текущем экране и вернуть текст первого результата или `null`, если результатов нет (при первом запуске запрашивается разрешение на снимок экрана):",
+  "instruction_p_script_file": "Распознать штрихкод (включая QR-коды) в файле изображения и вернуть текст первого результата:",
+  "instruction_p_script_detect": "Если нужны формат, положение и другие сведения, используйте `detectAll`; `format` ограничивает распознавание указанными форматами:",
+  "instruction_script_notes": [
+    "`qrcode` распознает только QR-коды; `barcode` распознает все поддерживаемые форматы, например QR Code, Data Matrix, PDF417 и EAN-13.",
+    "Чтобы вернуть все результаты, передайте последним аргументом `true`, например `barcode(\"./codes.png\", true)` возвращает массив строк; один вызов возвращает не более 128 результатов.",
+    "Результаты `detect` и `detectAll` содержат также структурированные данные, например URL, Wi-Fi и контакты: `getUrl()`, `getWifi()`."
+  ],
+  "instruction_h3_requirements": "Требования",
+  "instruction_requirements": [
+    "Android 7.0 или новее, AutoJs6 6.8.0 или новее.",
+    "Для распознавания экрана нужно разрешить AutoJs6 делать снимок экрана."
+  ],
+  "instruction_p_more": "Другие способы использования описаны в главах [Barcode](https://docs.autojs6.com/#/barcode) и [QR Code](https://docs.autojs6.com/#/qrcode) документации AutoJs6."
 }

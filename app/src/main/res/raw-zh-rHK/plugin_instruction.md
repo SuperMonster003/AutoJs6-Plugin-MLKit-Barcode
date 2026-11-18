@@ -1,19 +1,44 @@
-使用 ML Kit Barcode 從圖片文件描述符識別條碼.
+ML Kit Barcode 基於 Google ML Kit 為 AutoJs6 腳本識別螢幕或圖片中的二維碼與條碼, 識別在本機離線完成. AutoJs6 的 `barcode` 與 `qrcode` 模組都由本插件提供識別能力.
 
-服務 action:
+### 開始使用
 
-```text
-org.autojs.plugin.MLKIT_BARCODE
+1. 確認 AutoJs6 插件中心裏本插件已啟用.
+2. 在腳本中調用 `qrcode()` 識別目前螢幕上的二維碼, 或調用 `barcode("圖片路徑")` 識別圖片中的條碼, 範例見下文.
+
+### 在腳本中使用
+
+識別目前螢幕上的二維碼, 傳回首個結果的文字, 沒有結果時傳回 `null` (首次運行時會請求截圖權限):
+
+```js
+let text = qrcode();
+console.log(text);
 ```
 
-核心 AIDL 方法:
+識別圖片檔案中的條碼 (包括二維碼), 傳回首個結果的文字:
 
-```kotlin
-List<BarcodeResult> detect(ParcelFileDescriptor imageFd, BarcodeOptions options)
+```js
+let text = barcode("./barcode.png");
+console.log(text);
 ```
 
-`BarcodeOptions` 支援 `formats`, `maxResults` 和 `enableAllPotentialBarcodes`.
+需要格式與位置等資訊時改用 `detectAll`, 並可以用 `format` 只識別指定的格式:
 
-支援的格式名稱包括 `QR_CODE`, `AZTEC`, `DATA_MATRIX`, `PDF417`, `CODE_128`, `CODE_39`, `CODE_93`, `CODABAR`, `EAN_13`, `EAN_8`, `ITF`, `UPC_A` 和 `UPC_E`.
+```js
+let results = barcode.detectAll("./codes.png", {
+    format: [ "QR_CODE", "EAN_13" ],
+});
+results.forEach((result) => {
+    console.log(result.getFormatName(), result.getRawValue(), result.getBoundingBox());
+});
+```
 
-每個結果可包含 `rawValue`, `displayValue`, `rawBytes`, `formatName`, `valueTypeName`, `boundingBox`, `cornerPoints`, 以及位於 `structuredJson` 的結構化載荷 JSON.
+- `qrcode` 只識別二維碼; `barcode` 識別全部支援的格式, 包括 QR Code, Data Matrix, PDF417, EAN-13 等.
+- 在末尾傳入 `true` 可以傳回全部結果, 例如 `barcode("./codes.png", true)` 傳回文字陣列; 單次調用最多傳回 128 個結果.
+- `detect` 與 `detectAll` 的結果還可以讀取網址, Wi-Fi, 聯絡人等結構化內容, 例如 `getUrl()` 與 `getWifi()`.
+
+### 運行要求
+
+- Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本.
+- 識別螢幕時需要允許 AutoJs6 截圖.
+
+更多用法見 AutoJs6 文檔的 [條碼 (Barcode)](https://docs.autojs6.com/#/barcode) 與 [二維碼 (QR Code)](https://docs.autojs6.com/#/qrcode) 章節.
