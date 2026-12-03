@@ -41,4 +41,4 @@ results.forEach((result) => {
 - Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本.
 - 识别屏幕时需要允许 AutoJs6 截图.
 
-更多用法见 AutoJs6 文档的 [条码 (Barcode)](https://docs.autojs6.com/#/barcode) 与 [二维码 (QR Code)](https://docs.autojs6.com/#/qrcode) 章节.
+更多用法见 AutoJs6 文档的 [条码 (Barcode)](https://supermonster003.github.io/AutoJs6-Documentation/#/barcode) 与 [二维码 (QR Code)](https://supermonster003.github.io/AutoJs6-Documentation/#/qrcode) 章节.

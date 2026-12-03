@@ -41,4 +41,4 @@ results.forEach((result) => {
 - Android 7.0 이상, AutoJs6 6.8.0 이상.
 - 화면을 인식하려면 AutoJs6의 화면 캡처를 허용해야 합니다.
 
-더 많은 사용법은 AutoJs6 문서의 [Barcode](https://docs.autojs6.com/#/barcode) 장과 [QR Code](https://docs.autojs6.com/#/qrcode) 장을 참고하세요.
+더 많은 사용법은 AutoJs6 문서의 [Barcode](https://supermonster003.github.io/AutoJs6-Documentation/#/barcode) 장과 [QR Code](https://supermonster003.github.io/AutoJs6-Documentation/#/qrcode) 장을 참고하세요.

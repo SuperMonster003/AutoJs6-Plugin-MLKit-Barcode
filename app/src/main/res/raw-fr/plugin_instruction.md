@@ -41,4 +41,4 @@ results.forEach((result) => {
 - Android 7.0 ou version ultérieure et AutoJs6 6.8.0 ou version ultérieure.
 - La reconnaissance de l'écran nécessite d'autoriser AutoJs6 à capturer l'écran.
 
-Pour d'autres usages, consultez les chapitres [Barcode](https://docs.autojs6.com/#/barcode) et [QR Code](https://docs.autojs6.com/#/qrcode) de la documentation AutoJs6.
+Pour d'autres usages, consultez les chapitres [Barcode](https://supermonster003.github.io/AutoJs6-Documentation/#/barcode) et [QR Code](https://supermonster003.github.io/AutoJs6-Documentation/#/qrcode) de la documentation AutoJs6.

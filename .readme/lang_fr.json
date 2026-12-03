@@ -60,5 +60,5 @@
     "Android 7.0 ou version ultérieure et AutoJs6 6.8.0 ou version ultérieure.",
     "La reconnaissance de l'écran nécessite d'autoriser AutoJs6 à capturer l'écran."
   ],
-  "instruction_p_more": "Pour d'autres usages, consultez les chapitres [Barcode](https://docs.autojs6.com/#/barcode) et [QR Code](https://docs.autojs6.com/#/qrcode) de la documentation AutoJs6."
+  "instruction_p_more": "Pour d'autres usages, consultez les chapitres [Barcode](https://supermonster003.github.io/AutoJs6-Documentation/#/barcode) et [QR Code](https://supermonster003.github.io/AutoJs6-Documentation/#/qrcode) de la documentation AutoJs6."
 }

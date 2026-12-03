@@ -60,5 +60,5 @@
     "Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本.",
     "識別螢幕時需要允許 AutoJs6 截圖."
   ],
-  "instruction_p_more": "更多用法見 AutoJs6 文檔的 [條碼 (Barcode)](https://docs.autojs6.com/#/barcode) 與 [二維碼 (QR Code)](https://docs.autojs6.com/#/qrcode) 章節."
+  "instruction_p_more": "更多用法見 AutoJs6 文檔的 [條碼 (Barcode)](https://supermonster003.github.io/AutoJs6-Documentation/#/barcode) 與 [二維碼 (QR Code)](https://supermonster003.github.io/AutoJs6-Documentation/#/qrcode) 章節."
 }
