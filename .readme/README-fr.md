@@ -111,6 +111,13 @@ Chaque `BarcodeResult` peut inclure ces champs: `rawValue`, `displayValue`, `raw
 
 ******
 
+# v1.0.6
+
+###### 2026/12/03
+
+* `Amelioration` Réécriture des instructions affichées dans le Centre des plugins en trois parties: prise en main, utilisation dans les scripts et prérequis
+* `Amelioration` Remplacement des liens vers autojs6.com par leurs adresses GitHub (ce domaine expire en mars 2027)
+
 # v1.0.5
 
 ###### 2026/10/15
@@ -125,12 +132,6 @@ Chaque `BarcodeResult` peut inclure ces champs: `rawValue`, `displayValue`, `raw
 
 * `Correctif` Avertissements de lecture SDK XML v4 avec AGP 9.1 et contrôles d'alignement natif des APK déclenchés par erreur lors de l'assemblage des tests unitaires JVM, avec les plugins de compilation partagés 1.8.3
 * `Amelioration` Après compileSdk, targetSdk passe à 37 (Android 17) ; le comportement du plugin ne dépend pas de la nouvelle cible
-
-# v1.0.3
-
-###### 2026/09/15
-
-* `Amelioration` compileSdk passe à 37 (Android 17) ; targetSdk reste à 36 jusqu'à la vérification du comportement dépendant de la cible
 
 ##### Pour plus d'historique des versions
 

@@ -111,6 +111,13 @@ Each `BarcodeResult` can include these fields: `rawValue`, `displayValue`, `rawB
 
 ******
 
+# v1.0.6
+
+###### 2026/12/03
+
+* `Improvement` Rewrote the instructions shown in Plugin Center in three parts: getting started, using it in scripts and requirements
+* `Improvement` Updated the links to autojs6.com to their GitHub addresses (the domain expires in March 2027)
+
 # v1.0.5
 
 ###### 2026/10/15
@@ -125,12 +132,6 @@ Each `BarcodeResult` can include these fields: `rawValue`, `displayValue`, `rawB
 
 * `Fix` SDK XML v4 parsing warnings with AGP 9.1 and APK native alignment checks incorrectly triggered by JVM unit-test assembly tasks, using shared build plugins 1.8.3
 * `Improvement` Raise targetSdk to 37 (Android 17) after compileSdk; the plugin's behavior does not depend on the new target
-
-# v1.0.3
-
-###### 2026/09/15
-
-* `Improvement` Raise compileSdk to 37 (Android 17); targetSdk stays at 36 until the behavior that depends on the target is verified
 
 ##### For more release history
 
